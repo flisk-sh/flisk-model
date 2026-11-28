@@ -25,7 +25,7 @@ jobs:
       - name: Check roadmap status statements
         run: node scripts/check-roadmap-status.mjs
       - name: Install the validator's dependencies
-        run: npm install --prefix flisk/cli --ignore-scripts --no-audit --no-fund
+        run: npx --yes pnpm@10 install --dir flisk/cli --ignore-scripts --frozen-lockfile
       - run: npm test
         env:
           FLISK_REPO: ${{ github.workspace }}/flisk
