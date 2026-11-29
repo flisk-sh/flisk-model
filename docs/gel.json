@@ -13,7 +13,7 @@
     "frozen-install": "report",
     "curl-https-only": "report"
   },
-  "status": "active",
+  "status": "experimental",
   "owner": "@odykyi",
   "repo_health": {
     "inherit": [
