@@ -11,7 +11,10 @@
     "north-star": "report",
     "ice-score": "report",
     "frozen-install": "report",
-    "curl-https-only": "report"
+    "curl-https-only": "report",
+    "model-deprecation": "report",
+    "llm-surface": "report",
+    "grasp": "report"
   },
   "status": "experimental",
   "owner": "@odykyi",
