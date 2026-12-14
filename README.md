@@ -2,7 +2,7 @@
 
 **Can a small model write correct Flisk config files, and can we make it as good as the big ones?**
 
-[Flisk](https://github.com/flisk-sh/flisk) runs a software stack on your laptop from small `service.json` files. This repo tests how well different AI models write them, and trains a tiny one on a MacBook. How the test works, in plain English: **[TESTS.md](TESTS.md)**.
+[Flisk](https://github.com/flisk-sh/flisk-cli) runs a software stack on your laptop from small `service.json` files. This repo tests how well different AI models write them, and trains a tiny one on a MacBook. How the test works, in plain English: **[TESTS.md](TESTS.md)**.
 
 ## Results
 
