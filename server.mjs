@@ -156,4 +156,4 @@ createServer(async (req, res) => {
     json(res, e.code === 413 ? 413 : 500, { error: e.code === 413 ? "body too large" : "server error" });
     if (e.code !== 413) console.error(e);
   }
-}).listen(PORT, HOST, () => console.log(`Flisk Inference on ${BASE}  (oauth: ${OAUTH}, dev login: ${DEV}, allowlist: ${ALLOWED.length ? ALLOWED.join(",") : "none"}, backend: ${OLLAMA})`));
+}).listen(PORT, HOST, () => console.log("Flisk Inference server started"));
