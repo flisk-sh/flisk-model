@@ -1,5 +1,6 @@
 {
   "name": "flisk-model",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "scripts": {
