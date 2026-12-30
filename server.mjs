@@ -99,7 +99,7 @@ createServer(async (req, res) => {
       setSession(res, upsertUser(await ghLocal()));
       res.writeHead(302, { location: "/?section=keys" }); return res.end();
     }
-    if (url.pathname === "/auth/logout") { res.setHeader("Set-Cookie", "fi_session=; Max-Age=0; Path=/"); res.writeHead(302, { location: "/" }); return res.end(); }
+    if ((url.pathname === "/auth/signout" || url.pathname === "/auth/logout")) { res.setHeader("Set-Cookie", "fi_session=; Max-Age=0; Path=/"); res.writeHead(302, { location: "/" }); return res.end(); }
 
     // ---- console API (session)
     if (url.pathname.startsWith("/api/")) {
