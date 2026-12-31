@@ -66,10 +66,18 @@ const rate = new Map();   // key id -> recent request times
 // Same-origin check for state-changing console calls (SameSite=Lax cookies cover the rest).
 const sameOrigin = (req) => !req.headers.origin || req.headers.origin === BASE;
 
+const PAGES = ["usage", "billing", "keys", "team", "docs"];
+
 createServer(async (req, res) => {
   const url = new URL(req.url, BASE);
   try {
-    if (req.method === "GET" && (url.pathname === "/" || url.pathname === "/index.html")) {
+    // `?section=x`, the address a page had before, leads to its path (flisk-sh/.github ADR-0024).
+    const section = url.searchParams.get("section");
+    if (req.method === "GET" && url.pathname === "/" && PAGES.includes(section)) {
+      url.searchParams.delete("section");
+      res.writeHead(301, { location: `/${section}${url.search}` }); return res.end();
+    }
+    if (req.method === "GET" && (url.pathname === "/" || url.pathname === "/index.html" || PAGES.includes(url.pathname.slice(1)))) {
       res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
       return res.end(readFileSync(join(ROOT, "site", "index.html")));
     }
@@ -92,12 +100,12 @@ createServer(async (req, res) => {
       if (!gh.login) return json(res, 400, { error: "could not read the GitHub profile" });
       if (ALLOWED.length && !ALLOWED.includes(String(gh.login).toLowerCase())) return json(res, 403, { error: `@${gh.login} is not on the allowlist for this preview` });
       setSession(res, upsertUser(gh));
-      res.writeHead(302, { location: "/?section=keys" }); return res.end();
+      res.writeHead(302, { location: "/keys" }); return res.end();
     }
     if (url.pathname === "/auth/dev") {
       if (!DEV) return json(res, 403, { error: "dev login is off (start with FLISK_DEV_LOGIN=1)" });
       setSession(res, upsertUser(await ghLocal()));
-      res.writeHead(302, { location: "/?section=keys" }); return res.end();
+      res.writeHead(302, { location: "/keys" }); return res.end();
     }
     if ((url.pathname === "/auth/signout" || url.pathname === "/auth/logout")) { res.setHeader("Set-Cookie", "fi_session=; Max-Age=0; Path=/"); res.writeHead(302, { location: "/" }); return res.end(); }
 
